@@ -732,6 +732,11 @@ button.tm-row { cursor: pointer; }
   .home-headline em { display: block; }
   .home-shortcuts { justify-content: center; margin-top: 44px; }
   #view-closet .page-head { margin-top: 64px; }
+  #view-closet .page-head { flex-wrap: nowrap; gap: 8px; }
+  #view-closet .page-head > div:first-child { min-width: 0; }
+  #view-closet .page-head h1 { font-size: clamp(20px, 5.5vw, 26px); }
+  #view-closet .subtabs { flex: 0 1 auto; min-width: 0; }
+  #view-closet .subtab { padding: 8px clamp(6px, 2vw, 14px); white-space: nowrap; font-size: 13px; }
   .archive-fab { bottom: calc(84px + env(safe-area-inset-bottom)); }
   .unarchive-bar { bottom: calc(138px + env(safe-area-inset-bottom)); }
   #toasts { bottom: calc(84px + env(safe-area-inset-bottom)); }
