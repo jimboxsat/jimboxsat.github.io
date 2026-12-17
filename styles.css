@@ -705,3 +705,34 @@ button.tm-row { cursor: pointer; }
   .topnav-avatar { width: 28px; height: 28px; font-size: 12px; }
   .topmenu { right: -6px; }
 }
+
+@media (min-width: 601px) and (max-width: 900px) {
+  .bottom-nav { grid-template-columns: repeat(4, 1fr); }
+  .bottom-nav .nav-btn { display: grid; place-items: center; min-height: 44px; }
+  .bottom-nav .nav-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .mobile-profile-avatar { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; overflow: hidden; background: var(--text); color: var(--text-ink); font-size: 12px; }
+  .mobile-profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
+}
+
+/* Mobile closet: the floating navigation keeps the garment grid in focus. */
+@media (max-width: 600px) {
+  .bottom-nav {
+    display: flex; justify-content: center; gap: 4px;
+    left: 50%; right: auto; bottom: calc(12px + env(safe-area-inset-bottom));
+    transform: translateX(-50%); width: max-content; max-width: calc(100vw - 24px);
+    padding: 6px; border: 1px solid var(--line); border-radius: 20px;
+    background: var(--surface); box-shadow: var(--shadow);
+  }
+  .bottom-nav .nav-btn { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; flex: none; }
+  .bottom-nav .nav-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .mobile-profile-avatar { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; overflow: hidden; background: var(--text); color: var(--text-ink); font-size: 12px; }
+  .mobile-profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .home-strip { margin-top: 40px; }
+  .home-headline { font-size: clamp(32px, 11vw, 58px); line-height: 1.02; }
+  .home-headline em { display: block; }
+  .home-shortcuts { justify-content: center; margin-top: 44px; }
+  #view-closet .page-head { margin-top: 64px; }
+  .archive-fab { bottom: calc(84px + env(safe-area-inset-bottom)); }
+  .unarchive-bar { bottom: calc(138px + env(safe-area-inset-bottom)); }
+  #toasts { bottom: calc(84px + env(safe-area-inset-bottom)); }
+}

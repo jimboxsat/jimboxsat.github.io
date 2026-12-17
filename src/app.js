@@ -62,7 +62,7 @@ function showView(name) {
   if (name === 'settings' && current !== 'settings') lastView = current;   // where Back returns to
   current = name;
   Object.entries(views).forEach(([k, el]) => { el.hidden = k !== name; });
-  $$('.nav-btn').forEach(b => {
+  $$('.nav-btn[data-view]').forEach(b => {
     const on = b.dataset.view === name;
     on ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current');
   });
@@ -111,7 +111,8 @@ function openBuilder() {
   const pref = db.settings.get('startMode', 'ask');
   setMode(pref === 'dress' || pref === 'canvas' ? pref : 'chooser');
 }
-$$('.nav-btn').forEach(b => b.onclick = () => (b.dataset.view === 'outfits' ? openBuilder() : showView(b.dataset.view)));
+$$('.nav-btn[data-view]').forEach(b => b.onclick = () => (b.dataset.view === 'outfits' ? openBuilder() : showView(b.dataset.view)));
+$('#mobileProfile').onclick = () => { topMenu.close(); topMenu.openProfile(); };
 views.outfits.addEventListener('goto-closet', () => showView('closet'));
 
 // ---------- first launch ----------

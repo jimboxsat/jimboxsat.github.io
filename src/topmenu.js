@@ -60,6 +60,8 @@ export function createTopMenu({ onSettings, onConnectDrive } = {}) {
   function renderAvatar() {
     const profile = db.getProfile();
     avatar.innerHTML = avatarHtml(profile);
+    const mobileAvatar = $('.mobile-profile-avatar');
+    if (mobileAvatar) mobileAvatar.innerHTML = avatarHtml(profile);
   }
 
   function updateIndicators() {
@@ -312,6 +314,7 @@ export function createTopMenu({ onSettings, onConnectDrive } = {}) {
 
   return {
     close: () => close(),
+    openProfile,
     refresh: () => { renderAvatar(); applyLang(); }
   };
 }
